@@ -1,5 +1,5 @@
 name: fix-crlf-fixture
-on: workflow_dispatch
+on: [push]
 permissions:
   contents: write
 jobs:
