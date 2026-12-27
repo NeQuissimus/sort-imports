@@ -60,7 +60,6 @@ class SortImports(config: SortImportsConfig) extends SyntacticRule("SortImports"
         case token: CR if importGroup.containPosition(token.pos) => token
       }
     }.map(Patch.removeToken)
-
     val removeSemicolonsPatch: List[Patch] = importGroups.flatMap { importGroup =>      
       doc.tokens.collect {
         case token: Token.Semicolon if importGroup.containPosition(token.pos) || importGroup.trailedBy(token.pos) =>
