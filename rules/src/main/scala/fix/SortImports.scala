@@ -1,7 +1,7 @@
 package fix
 
 import scala.meta._
-import scala.meta.tokens.Token.{ Comment, LF }
+import scala.meta.tokens.Token.{ Comment, CR, LF }
 
 import fix.SortImportsConfig.Swap
 import metaconfig.generic.Surface
@@ -57,6 +57,7 @@ class SortImports(config: SortImportsConfig) extends SyntacticRule("SortImports"
     val removeLinesPatch: List[Patch] = importGroups.flatMap { importGroup =>
       doc.tokens.collect {
         case token: LF if importGroup.containPosition(token.pos) => token
+        case token: CR if importGroup.containPosition(token.pos) => token
       }
     }.map(Patch.removeToken)
 
